@@ -21,7 +21,7 @@ jobs:
       - name: Compilar interfaz
         run: npm run build
       - name: Instalar herramienta de pruebas web
-        run: npm install --prefix navegador --no-audit --no-fund
+        run: npm ci --prefix navegador --no-audit --no-fund
       - name: Preparar Chromium
         run: node navegador/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Pruebas funcionales en navegador real

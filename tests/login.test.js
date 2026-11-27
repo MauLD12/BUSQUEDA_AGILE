@@ -40,7 +40,7 @@ caso("CP-01-03","Campos vacíos",async()=>{
   for(const [u,k,s] of [['','12345678',400],['000900003','',401]]){let x=await login(u,k);eq(x.status,s);eq(x.cookie,null)}
 });
 caso("CP-01-04","Permisos y cierre de sesión",async()=>{
-  eq((await call('e','/panel/administrador')).status,403);eq((await call('e','/panel/bibliotecario')).status,403);ok(await call('e','/panel/estudiante'));eq((await call('e','/libros')).status,404);eq((await call('e','/me?id=4')).data.usuario.codigo,roles.e);ok(await call('e','/logout','POST'));eq((await call('e','/me')).status,401)
+  eq((await call('e','/panel/administrador')).status,403);eq((await call('e','/panel/bibliotecario')).status,403);ok(await call('e','/panel/estudiante'));eq((await call('e','/libros')).status,403);eq((await call('e','/libros','POST',{})).status,403);eq((await call('e','/me?id=4')).data.usuario.codigo,roles.e);ok(await call('e','/logout','POST'));eq((await call('e','/me')).status,401)
 });
 caso("CP-01-05","Límite de intentos fallidos",async()=>{
   for(let i=0;i<12;i++)eq((await login('000999999','Incorrect1')).status,401);eq((await login('000900003','12345678')).status,429)

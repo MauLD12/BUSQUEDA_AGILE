@@ -1,6 +1,6 @@
-# Biblioteca UPAO · Entrega 02 — Inicio de sesión y padrón académico
+# Biblioteca UPAO · Entrega 03 — Inicio de sesión, padrón y libros
 
-Primer incremento funcional reconstruido a partir del proyecto completo Biblioteca UPAO ID 9 Dígitos. Contiene HU-01 y HU-02: login y gestión del padrón. No incluye catálogo, préstamos ni reportes de demanda. Se mantienen React, Express y SQLite para continuar el mismo proyecto.
+Tercer incremento funcional reconstruido a partir del proyecto completo Biblioteca UPAO ID 9 Dígitos. Contiene HU-01, HU-02 y HU-03: login, padrón y gestión de libros y ejemplares. No incluye búsqueda estudiantil, solicitudes, préstamos ni reportes de demanda. El catálogo comienza vacío y el bibliotecario puede registrar libros. El administrador solo consulta el catálogo. Se mantienen React, Express y SQLite para continuar el mismo proyecto.
 
 ## Requisitos
 
@@ -38,19 +38,21 @@ Desde la raíz, después de instalar dependencias:
 npm.cmd run test:unit
 npm.cmd run test:report
 npm.cmd run build
-npm.cmd install --prefix navegador --no-audit --no-fund
+npm.cmd ci --prefix navegador --no-audit --no-fund
 $env:BROWSER_VISIBLE = '1'
 npm.cmd run test:e2e
 npm.cmd run test:smoke
 ```
 
-Los reportes TXT, XML y HTML se crean en `evidencias/`. `unitarias` contiene 19 pruebas aisladas; `pruebas` incluye esas 19 y 12 HTTP; `navegador` contiene 6 pruebas de navegador. El total único esperado es 37. Las pruebas trabajan con bases temporales. En Windows se usa Edge; si no está disponible, instala Chromium con `node navegador/node_modules/playwright-core/cli.js install chromium` y usa `BROWSER_PATH` con la ruta al ejecutable o `BROWSER_CHANNEL=chrome` si Chrome está disponible. En Linux ejecuta `node navegador/node_modules/playwright-core/cli.js install --with-deps chromium` si tienes permisos.
+Los reportes TXT, XML y HTML se crean en `evidencias/`. `unitarias` contiene 25 pruebas aisladas; `pruebas` incluye esas 25 y 17 HTTP; `navegador` contiene 8 pruebas de navegador. El total único esperado es 50. Las pruebas trabajan con bases temporales. En Windows se usa Edge; si no está disponible, instala Chromium con `node navegador/node_modules/playwright-core/cli.js install chromium` y usa `BROWSER_PATH` con la ruta al ejecutable o `BROWSER_CHANNEL=chrome` si Chrome está disponible. En Linux ejecuta `node navegador/node_modules/playwright-core/cli.js install --with-deps chromium` si tienes permisos.
 
-Para validar todo de una vez, con dependencias de ambos proyectos y navegador disponibles: `npm.cmd run release:verify`. Una falla detiene la cadena. La evidencia anterior de HU-01 se conserva. La evidencia de preparación de HU-02 corresponde únicamente a las pruebas aisladas; CI debe verificar todo el incremento.
+Para validar todo de una vez, con dependencias de ambos proyectos y navegador disponibles: `npm.cmd run release:verify`. Una falla detiene la cadena. La evidencia anterior de HU-01 se conserva. La evidencia de HU-02 validada en CI se enlaza en docs/DEVOPS.md; la preparación de HU-03 contiene 25 pruebas aisladas aprobadas. CI debe verificar todo el incremento.
 
 ## Documentación y DevOps
 
-- `docs/HU-01.md`: historia, criterios, caso de uso y tabla de pruebas.
+- `docs/HU-01.md`, `docs/HU-02.md`, `docs/HU-03.md`: historias, criterios, casos de uso y tablas de pruebas.
+- `server/libros.js` y `src/libros.jsx`: catálogo, ejemplares y ubicación.
+- `docs/evidencia_hu03/`: resultados aislados realmente ejecutados.
 - `server/auth.js`: lógica de autenticación reutilizable en siguientes historias.
 - `src/main.jsx`: interfaz del login y panel de bienvenida.
 - `.github/workflows/ci-cd.yml`: integración continua, pruebas, compilación, entrega del artefacto y arranque temporal por un segundo job. No es alojamiento público permanente.

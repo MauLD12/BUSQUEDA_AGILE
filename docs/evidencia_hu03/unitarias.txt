@@ -1,0 +1,44 @@
+Node v22.16.0
+Fecha UTC: 2026-11-27T22:18:44.743Z
+Código de salida: 0
+
+(node:910) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-12 | Crear título, autores y tres copias únicas (3.894288ms)
+✔ UT-13 | Rechazar entradas inválidas y conservar transacción (2.866048ms)
+✔ UT-14 | Ubicación, responsable e historial sin afectar disponibilidad (4.459864ms)
+✔ UT-15 | Baja conserva copia e impide cambiar ubicación (3.712478ms)
+✔ UT-16 | Editar libro y agregar copia; código único y mantenimiento (5.841998ms)
+✔ UT-17 | Permisos de catálogo por rol (2.740933ms)
+(node:911) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el archivo rechazado no registra alumnos ni lotes (todo o nada) (32.380123ms)
+✔ un código ocupado por administrador o bibliotecario nunca se reusa para alumno (9.686852ms)
+✔ rechaza correo institucional que pertenece a otra cuenta aunque cambie el código (12.7496ms)
+✔ un clic importa todo el lote sin confirmar, nuevos activos en padrón (67.465606ms)
+✔ Padrón nuevo conserva ausentes activos y no reactiva cuentas inactivas (57.171467ms)
+✔ Rechaza padrón con ID sin ceros iniciales y conserva la base (24.44377ms)
+✔ bibliotecario importa y queda identificado; estudiante no puede consultar lotes (28.485075ms)
+✔ solo administrador cambia estado; revoca sesiones; no permite edición manual (2.558552ms)
+(node:912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-01 | ID con ceros iniciales (177.534401ms)
+✔ UT-02 | Rechazar formato incorrecto (152.492436ms)
+✔ UT-03 | Proteger contraseña y usar sal diferente (293.26169ms)
+✔ UT-04 | Autenticar los tres roles con datos persistidos (255.2357ms)
+✔ UT-05 | Rechazar contraseña incorrecta, ID inexistente y cuenta inactiva (176.75678ms)
+✔ UT-06 | Campos vacíos (178.623851ms)
+✔ UT-07 | Permisos por rol, CSRF y cierre de sesión (183.237863ms)
+✔ UT-08 | Bloqueo después de doce fallos (137.768187ms)
+✔ UT-09 | Caducidad y protección del token (173.910242ms)
+✔ UT-10 | Conservación de usuarios y contraseñas al reinicializar (138.027601ms)
+✔ UT-11 | No existen tablas de préstamos ni solicitudes (135.627252ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2093.64247
+

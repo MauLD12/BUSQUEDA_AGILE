@@ -68,3 +68,9 @@ export function entero(valor, campo, minimo = 1, maximo = 999) {
   exigir(n >= minimo && n <= maximo, `${campo}: permitido de ${minimo} a ${maximo}.`);
   return n;
 }
+
+export function codigo(valor, campo = 'código') {
+  const c = String(valor ?? '').trim().toUpperCase();
+  exigir(/^[A-Z0-9][A-Z0-9-]{2,29}$/.test(c), `El ${campo} debe tener entre 3 y 30 letras, números o guiones.`);
+  return c;
+}

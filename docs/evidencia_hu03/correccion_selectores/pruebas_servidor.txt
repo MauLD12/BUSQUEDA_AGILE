@@ -1,0 +1,67 @@
+Node v22.16.0
+Fecha UTC: 2026-11-27T22:42:24.345Z
+Código de salida: 0
+
+(node:1848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CP-03-01 | Crear título con autores y copias (345.815065ms)
+✔ CP-03-02 | Rechazar datos de libro inválidos (275.882807ms)
+✔ CP-03-03 | Ubicación e historial (252.544431ms)
+✔ CP-03-04 | Baja conserva el registro (258.018096ms)
+✔ CP-03-05 | Editar, agregar ejemplares y comprobar permisos (315.986735ms)
+(node:1849) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-12 | Crear título, autores y tres copias únicas (4.534227ms)
+✔ UT-13 | Rechazar entradas inválidas y conservar transacción (3.421688ms)
+✔ UT-14 | Ubicación, responsable e historial sin afectar disponibilidad (4.880553ms)
+✔ UT-15 | Baja conserva copia e impide cambiar ubicación (4.706736ms)
+✔ UT-16 | Editar libro y agregar copia; código único y mantenimiento (5.48679ms)
+✔ UT-17 | Permisos de catálogo por rol (3.306727ms)
+(node:1850) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CP-01-01 | Ingreso con ID de los tres roles (487.303631ms)
+✔ CP-01-02 | Credenciales incorrectas o cuenta inactiva (233.954576ms)
+✔ CP-01-03 | Campos vacíos (191.883294ms)
+✔ CP-01-04 | Permisos y cierre de sesión (230.605446ms)
+✔ CP-01-05 | Límite de intentos fallidos (172.032585ms)
+✔ CP-01-06 | Caducidad y hash de credenciales (261.104699ms)
+(node:1881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CP-02-01 | Importar un estudiante nuevo (432.628121ms)
+✔ CP-02-02 | Impedir registro y edición manual (370.841926ms)
+✔ CP-02-03 | Desactivar y reactivar por administrador (331.946743ms)
+✔ CP-02-04 | Importar el padrón académico (352.260186ms)
+✔ CP-02-05 | Rechazar archivos incorrectos y accesos sin permiso (358.797203ms)
+✔ CP-02-06 | Conservar estados al importar otro padrón (397.683085ms)
+(node:1892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el archivo rechazado no registra alumnos ni lotes (todo o nada) (26.209858ms)
+✔ un código ocupado por administrador o bibliotecario nunca se reusa para alumno (9.41806ms)
+✔ rechaza correo institucional que pertenece a otra cuenta aunque cambie el código (11.769586ms)
+✔ un clic importa todo el lote sin confirmar, nuevos activos en padrón (60.652995ms)
+✔ Padrón nuevo conserva ausentes activos y no reactiva cuentas inactivas (69.715891ms)
+✔ Rechaza padrón con ID sin ceros iniciales y conserva la base (34.283736ms)
+✔ bibliotecario importa y queda identificado; estudiante no puede consultar lotes (29.744663ms)
+✔ solo administrador cambia estado; revoca sesiones; no permite edición manual (2.142667ms)
+(node:1903) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-01 | ID con ceros iniciales (184.358332ms)
+✔ UT-02 | Rechazar formato incorrecto (205.301427ms)
+✔ UT-03 | Proteger contraseña y usar sal diferente (361.729124ms)
+✔ UT-04 | Autenticar los tres roles con datos persistidos (273.146056ms)
+✔ UT-05 | Rechazar contraseña incorrecta, ID inexistente y cuenta inactiva (207.948469ms)
+✔ UT-06 | Campos vacíos (192.983016ms)
+✔ UT-07 | Permisos por rol, CSRF y cierre de sesión (177.0624ms)
+✔ UT-08 | Bloqueo después de doce fallos (140.574457ms)
+✔ UT-09 | Caducidad y protección del token (218.207516ms)
+✔ UT-10 | Conservación de usuarios y contraseñas al reinicializar (163.681708ms)
+✔ UT-11 | No existen tablas de préstamos ni solicitudes (156.42418ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4146.696072
+

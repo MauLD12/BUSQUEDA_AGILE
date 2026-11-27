@@ -31,3 +31,39 @@ CREATE TABLE IF NOT EXISTS estudiantes_cambios (
  modificado_por INTEGER NOT NULL REFERENCES usuarios(id), fecha TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS estudiante_cambios_alumno ON estudiantes_cambios(estudiante_id,id DESC);
+
+CREATE TABLE IF NOT EXISTS libros (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ codigo TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ titulo TEXT NOT NULL, autor TEXT NOT NULL, categoria TEXT NOT NULL,
+ anio INTEGER, descripcion TEXT NOT NULL DEFAULT ''
+);
+-- Cada autor tiene su propia fila y orden dentro del libro.
+-- Se conserva libros.autor para compatibilidad con los registros existentes.
+CREATE TABLE IF NOT EXISTS libro_autores (
+ libro_id INTEGER NOT NULL REFERENCES libros(id) ON DELETE CASCADE,
+ posicion INTEGER NOT NULL CHECK(posicion BETWEEN 1 AND 20),
+ nombre TEXT NOT NULL,
+ PRIMARY KEY(libro_id,posicion)
+);
+-- Migración: conservar el autor original de libros ya creados.
+INSERT OR IGNORE INTO libro_autores(libro_id,posicion,nombre)
+ SELECT l.id,1,l.autor FROM libros l
+ WHERE TRIM(l.autor)<>'' AND NOT EXISTS
+ (SELECT 1 FROM libro_autores a WHERE a.libro_id=l.id);
+CREATE INDEX IF NOT EXISTS libro_autores_nombre ON libro_autores(nombre);
+
+CREATE TABLE IF NOT EXISTS ejemplares (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ libro_id INTEGER NOT NULL REFERENCES libros(id),
+ codigo TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ sala TEXT, estante TEXT, fila TEXT,
+ estado TEXT NOT NULL DEFAULT 'disponible'
+ CHECK(estado IN ('disponible','reservado','prestado','mantenimiento','baja'))
+);
+CREATE TABLE IF NOT EXISTS ejemplares_ubicaciones (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,ejemplar_id INTEGER NOT NULL REFERENCES ejemplares(id),
+ sala_anterior TEXT,estante_anterior TEXT,fila_anterior TEXT,
+ sala_nueva TEXT NOT NULL,estante_nuevo TEXT NOT NULL,fila_nueva TEXT NOT NULL,
+ responsable_id INTEGER NOT NULL REFERENCES usuarios(id),fecha TEXT NOT NULL
+);

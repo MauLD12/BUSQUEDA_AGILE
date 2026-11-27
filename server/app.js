@@ -5,6 +5,7 @@ import { datosIniciales } from './seed.js';
 import { transaccion } from './db.js';
 import { crearAuth } from './auth.js';
 import { registrarPadron } from './padron.js';
+import { registrarLibros } from './libros.js';
 export function crearApp() {
   transaccion(datosIniciales);
   const app=express();
@@ -35,7 +36,8 @@ export function crearApp() {
     app.get('/api/panel/'+rol,ruta(({u})=>({rol:u.rol}),true,[rol]));
   }
   registrarPadron(app,ruta);
-  // No hay rutas de catálogo, préstamos ni otros módulos futuros.
+  registrarLibros(app,ruta);
+  // Sin búsqueda estudiantil, solicitudes ni préstamos todavía.
   app.use('/api',(_req,res)=>res.status(404).json({error:'Operación no disponible.'}));
   // Archivos del frontend compilado. En desarrollo también se puede usar Vite.
   const dist=resolve('dist');
