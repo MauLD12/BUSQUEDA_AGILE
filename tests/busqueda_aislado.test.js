@@ -1,0 +1,14 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const dir=mkdtempSync(join(tmpdir(),'upao-catalogo-'));process.env.DB_PATH=join(dir,'qa.sqlite');
+const {db,ejecutar}=await import('../server/db.js');
+const {normalizar,filtrarCatalogo,consultarCatalogo}=await import('../server/busqueda.js');
+after(()=>{db.close();rmSync(dir,{recursive:true,force:true});});
+const muestra=[{codigo:'LIB-104',titulo:'Inteligencia artificial',categoria:'Ingeniería',autores:['Stuart Russell','Peter Norvig']},{codigo:'LIB-105',titulo:'Programación',categoria:'Tecnología',autores:['Ana Pérez']}];
+test('UT-18 | Normalizar mayúsculas, tildes y espacios',()=>{assert.equal(normalizar('  ÁNA   PÉREZ '),'ana perez');assert.deepEqual(filtrarCatalogo(muestra,'ANA PEREZ'),[muestra[1]]);});
+test('UT-19 | Buscar código, título y autor; combinar categoría',()=>{for(const q of ['lib-104','artificial','norvig'])assert.deepEqual(filtrarCatalogo(muestra,q,'Ingeniería'),[muestra[0]]);assert.deepEqual(filtrarCatalogo(muestra,'norvig','Tecnología'),[]);assert.deepEqual(filtrarCatalogo(muestra),muestra);});
+test('UT-20 | Rechazar filtros inválidos y tratar comodines como texto',()=>{for(const q of [[],{},'a'.repeat(201)])assert.throws(()=>filtrarCatalogo(muestra,q));assert.throws(()=>filtrarCatalogo(muestra,'','Falsa'));for(const q of ['%','_','ZZ-NO-EXISTE',"' OR 1=1"])assert.deepEqual(filtrarCatalogo(muestra,q),[]);});
+test('UT-21 | Contar solo copias disponibles sin duplicar por autores',()=>{const id=Number(ejecutar("INSERT INTO libros(codigo,titulo,autor,categoria) VALUES('LIB-T','Título','Ana; Luis','Ingeniería')").lastInsertRowid);for(const [i,a] of ['Ana','Luis'].entries())ejecutar('INSERT INTO libro_autores VALUES(?,?,?)',id,i+1,a);for(const [i,e] of ['disponible','disponible','baja','mantenimiento','prestado','reservado'].entries())ejecutar('INSERT INTO ejemplares(libro_id,codigo,estado) VALUES(?,?,?)',id,'T-'+i,e);const [r]=consultarCatalogo('titulo');assert.equal(r.total,6);assert.equal(r.disponibles,2);assert.deepEqual(r.autores,['Ana','Luis']);ejecutar("UPDATE ejemplares SET estado='mantenimiento' WHERE estado='disponible'");assert.equal(consultarCatalogo('titulo')[0].disponibles,0);});

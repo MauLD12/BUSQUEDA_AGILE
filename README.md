@@ -1,12 +1,12 @@
-# Biblioteca UPAO · Entrega 03 — Inicio de sesión, padrón y libros
+# Biblioteca UPAO · Entrega 04 — Inicio de sesión, padrón, libros y búsqueda
 
-Tercer incremento funcional reconstruido a partir del proyecto completo Biblioteca UPAO ID 9 Dígitos. Contiene HU-01, HU-02 y HU-03: login, padrón y gestión de libros y ejemplares. No incluye búsqueda estudiantil, solicitudes, préstamos ni reportes de demanda. El catálogo comienza vacío y el bibliotecario puede registrar libros. El administrador solo consulta el catálogo. Se mantienen React, Express y SQLite para continuar el mismo proyecto.
+Cuarto incremento funcional sobre la versión corregida de LIBROS_AGILE. Contiene HU-01 a HU-04: login, padrón, gestión de libros y ejemplares y búsqueda estudiantil. No incluye solicitudes, préstamos ni reportes de demanda. El catálogo comienza vacío y el bibliotecario puede registrar libros. El administrador solo consulta el catálogo de gestión; el estudiante puede buscar por título, autor o código y filtrar por categoría, sin editar. Se mantienen React, Express y SQLite para continuar el mismo proyecto.
 
 ## Requisitos
 
 Windows o Linux, Node.js 24.15.0 o superior de la rama 24, npm y Visual Studio Code. Para las pruebas web en Windows, Microsoft Edge instalado; para Linux, Chromium de Playwright.
 
-## Ejecutar en Windows (PowerShell)
+## Ejecutar en Windows (CMD o PowerShell)
 
 Abre esta carpeta (la que contiene package.json) en VS Code. Ejecuta:
 
@@ -44,13 +44,15 @@ npm.cmd run test:e2e
 npm.cmd run test:smoke
 ```
 
-Los reportes TXT, XML y HTML se crean en `evidencias/`. `unitarias` contiene 25 pruebas aisladas; `pruebas` incluye esas 25 y 17 HTTP; `navegador` contiene 8 pruebas de navegador. El total único esperado es 50. Las pruebas trabajan con bases temporales. En Windows se usa Edge; si no está disponible, instala Chromium con `node navegador/node_modules/playwright-core/cli.js install chromium` y usa `BROWSER_PATH` con la ruta al ejecutable o `BROWSER_CHANNEL=chrome` si Chrome está disponible. En Linux ejecuta `node navegador/node_modules/playwright-core/cli.js install --with-deps chromium` si tienes permisos.
+Los reportes TXT, XML y HTML se crean en `evidencias/`. `unitarias` contiene 29 pruebas aisladas; `pruebas` incluye esas 29 y 20 HTTP; `navegador` contiene 10 pruebas de navegador. El total único esperado es 59. Las pruebas trabajan con bases temporales. En Windows se usa Edge; si no está disponible, instala Chromium con `node navegador/node_modules/playwright-core/cli.js install chromium` y usa `BROWSER_PATH` con la ruta al ejecutable o `BROWSER_CHANNEL=chrome` si Chrome está disponible. En Linux ejecuta `node navegador/node_modules/playwright-core/cli.js install --with-deps chromium` si tienes permisos.
 
-Para validar todo de una vez, con dependencias de ambos proyectos y navegador disponibles: `npm.cmd run release:verify`. Una falla detiene la cadena. La evidencia anterior de HU-01 se conserva. La evidencia de HU-02 validada en CI se enlaza en docs/DEVOPS.md; la preparación de HU-03 contiene 25 pruebas aisladas aprobadas. CI debe verificar todo el incremento.
+Para validar todo de una vez, con dependencias de ambos proyectos y navegador disponibles: `npm.cmd run release:verify`. Una falla detiene la cadena. La evidencia anterior de HU-01 se conserva. La evidencia de HU-02 validada en CI se enlaza en docs/DEVOPS.md; HU-03 fue validada con 50/50 en GitHub Actions. En HU-04 se ejecutaron 49/49 de servidor; la compilación Vite y 10 pruebas de navegador requieren confirmación en Windows y CI. CI debe verificar todo el incremento.
 
 ## Documentación y DevOps
 
-- `docs/HU-01.md`, `docs/HU-02.md`, `docs/HU-03.md`: historias, criterios, casos de uso y tablas de pruebas.
+- `docs/HU-01.md`, `docs/HU-02.md`, `docs/HU-03.md`, `docs/HU-04.md`: historias, criterios, casos de uso y tablas de pruebas.
+- `server/busqueda.js` y `src/busqueda.jsx`: búsqueda y disponibilidad de solo lectura.
+- `docs/evidencia_hu04/`: evidencia real de preparación y límites del entorno.
 - `server/libros.js` y `src/libros.jsx`: catálogo, ejemplares y ubicación.
 - `docs/evidencia_hu03/`: resultados aislados realmente ejecutados.
 - `server/auth.js`: lógica de autenticación reutilizable en siguientes historias.

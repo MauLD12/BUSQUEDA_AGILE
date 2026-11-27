@@ -6,6 +6,7 @@ import { transaccion } from './db.js';
 import { crearAuth } from './auth.js';
 import { registrarPadron } from './padron.js';
 import { registrarLibros } from './libros.js';
+import { registrarBusqueda } from './busqueda.js';
 export function crearApp() {
   transaccion(datosIniciales);
   const app=express();
@@ -37,7 +38,8 @@ export function crearApp() {
   }
   registrarPadron(app,ruta);
   registrarLibros(app,ruta);
-  // Sin búsqueda estudiantil, solicitudes ni préstamos todavía.
+  registrarBusqueda(app,ruta);
+  // Sin solicitudes ni préstamos todavía.
   app.use('/api',(_req,res)=>res.status(404).json({error:'Operación no disponible.'}));
   // Archivos del frontend compilado. En desarrollo también se puede usar Vite.
   const dist=resolve('dist');

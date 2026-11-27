@@ -1,0 +1,78 @@
+Node v22.16.0
+Fecha UTC: 2026-11-27T23:03:14.067Z
+Código de salida: 0
+
+(node:3073) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CP-04-01 | Buscar por título, código y segundo autor sin duplicados (380.681334ms)
+✔ CP-04-02 | Sin resultados y sin copias disponibles (294.653511ms)
+✔ CP-04-03 | Disponibilidad reciente y catálogo de solo lectura (266.194936ms)
+(node:3074) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-18 | Normalizar mayúsculas, tildes y espacios (2.941489ms)
+✔ UT-19 | Buscar código, título y autor; combinar categoría (0.336428ms)
+✔ UT-20 | Rechazar filtros inválidos y tratar comodines como texto (1.354803ms)
+✔ UT-21 | Contar solo copias disponibles sin duplicar por autores (7.446931ms)
+(node:3075) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CP-03-01 | Crear título con autores y copias (320.819436ms)
+✔ CP-03-02 | Rechazar datos de libro inválidos (230.408611ms)
+✔ CP-03-03 | Ubicación e historial (221.898464ms)
+✔ CP-03-04 | Baja conserva el registro (203.926008ms)
+✔ CP-03-05 | Editar, agregar ejemplares y comprobar permisos (306.017567ms)
+(node:3106) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-12 | Crear título, autores y tres copias únicas (4.468856ms)
+✔ UT-13 | Rechazar entradas inválidas y conservar transacción (3.680291ms)
+✔ UT-14 | Ubicación, responsable e historial sin afectar disponibilidad (5.500301ms)
+✔ UT-15 | Baja conserva copia e impide cambiar ubicación (4.183736ms)
+✔ UT-16 | Editar libro y agregar copia; código único y mantenimiento (6.901053ms)
+✔ UT-17 | Permisos de catálogo por rol (3.087555ms)
+(node:3117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CP-01-01 | Ingreso con ID de los tres roles (429.492151ms)
+✔ CP-01-02 | Credenciales incorrectas o cuenta inactiva (194.882357ms)
+✔ CP-01-03 | Campos vacíos (264.959489ms)
+✔ CP-01-04 | Permisos y cierre de sesión (196.110953ms)
+✔ CP-01-05 | Límite de intentos fallidos (165.588717ms)
+✔ CP-01-06 | Caducidad y hash de credenciales (229.788785ms)
+(node:3128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CP-02-01 | Importar un estudiante nuevo (391.397874ms)
+✔ CP-02-02 | Impedir registro y edición manual (289.871476ms)
+✔ CP-02-03 | Desactivar y reactivar por administrador (329.56476ms)
+✔ CP-02-04 | Importar el padrón académico (285.460896ms)
+✔ CP-02-05 | Rechazar archivos incorrectos y accesos sin permiso (264.678082ms)
+✔ CP-02-06 | Conservar estados al importar otro padrón (311.028155ms)
+(node:3139) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el archivo rechazado no registra alumnos ni lotes (todo o nada) (28.620404ms)
+✔ un código ocupado por administrador o bibliotecario nunca se reusa para alumno (9.656888ms)
+✔ rechaza correo institucional que pertenece a otra cuenta aunque cambie el código (9.058201ms)
+✔ un clic importa todo el lote sin confirmar, nuevos activos en padrón (52.745494ms)
+✔ Padrón nuevo conserva ausentes activos y no reactiva cuentas inactivas (56.401918ms)
+✔ Rechaza padrón con ID sin ceros iniciales y conserva la base (18.560781ms)
+✔ bibliotecario importa y queda identificado; estudiante no puede consultar lotes (17.184286ms)
+✔ solo administrador cambia estado; revoca sesiones; no permite edición manual (1.972426ms)
+(node:3150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-01 | ID con ceros iniciales (154.032873ms)
+✔ UT-02 | Rechazar formato incorrecto (162.461033ms)
+✔ UT-03 | Proteger contraseña y usar sal diferente (281.177977ms)
+✔ UT-04 | Autenticar los tres roles con datos persistidos (242.411137ms)
+✔ UT-05 | Rechazar contraseña incorrecta, ID inexistente y cuenta inactiva (178.482401ms)
+✔ UT-06 | Campos vacíos (180.737585ms)
+✔ UT-07 | Permisos por rol, CSRF y cierre de sesión (174.842328ms)
+✔ UT-08 | Bloqueo después de doce fallos (136.537457ms)
+✔ UT-09 | Caducidad y protección del token (181.258996ms)
+✔ UT-10 | Conservación de usuarios y contraseñas al reinicializar (147.742873ms)
+✔ UT-11 | No existen tablas de préstamos ni solicitudes (148.481545ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3939.339903
+

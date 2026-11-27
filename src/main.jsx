@@ -4,6 +4,7 @@ import { BookOpen, LogOut, AlertCircle, ArrowRight, Eye } from 'lucide-react';
 import './styles.css';
 import { Padron } from './padron.jsx';
 import { Libros } from './libros.jsx';
+import { Busqueda } from './busqueda.jsx';
 
 let csrf = '';
 async function api(url, metodo='GET', datos) {
@@ -58,6 +59,6 @@ function App(){
  async function salir(){setError('');try{await api('/logout','POST');csrf='';setU(null)}catch(e){setError(e.message)}}
  if(cargando)return <main className="panel-login"><p>Cargando...</p></main>;
  if(!u)return <Login alEntrar={setU}/>;
- return <main className="panel-login"><header><div className="marca-panel"><BookOpen/> <b>Biblioteca UPAO</b></div><Boton secundario onClick={salir}><LogOut size={18}/> Cerrar sesión</Boton></header><section className="panel-bienvenida"><span className="rol-panel">{roles[u.rol]}</span><h1>Panel de {roles[u.rol].toLowerCase()}</h1><p>Bienvenido, {nombreCompleto(u)}.</p><p>ID de usuario: {u.codigo}</p>{error&&<p role="alert">{error}</p>}</section>{u.rol!=='estudiante'&&<><Padron api={api} rol={u.rol}/><Libros api={api} rol={u.rol}/></>}</main>;
+ return <main className="panel-login"><header><div className="marca-panel"><BookOpen/> <b>Biblioteca UPAO</b></div><Boton secundario onClick={salir}><LogOut size={18}/> Cerrar sesión</Boton></header><section className="panel-bienvenida"><span className="rol-panel">{roles[u.rol]}</span><h1>Panel de {roles[u.rol].toLowerCase()}</h1><p>Bienvenido, {nombreCompleto(u)}.</p><p>ID de usuario: {u.codigo}</p>{error&&<p role="alert">{error}</p>}</section>{u.rol!=='estudiante'&&<><Padron api={api} rol={u.rol}/><Libros api={api} rol={u.rol}/></>}{u.rol==='estudiante'&&<Busqueda api={api}/>}</main>;
 }
 createRoot(document.getElementById('root')).render(<App/>);

@@ -1,0 +1,3 @@
+DOM/API OK: registro de libro, dos autores, categoría accesible y tres ejemplares
+DOM/API OK: ubicación, historial, estado accesible, baja y disponibilidad
+DOM/API OK: catálogo estudiantil, segundo autor, categoría, sin resultados, limpiar y disponibilidad.

@@ -1,0 +1,5 @@
+
+> biblioteca-upao@2.0.0 test:smoke
+> node scripts/smoke.mjs
+
+SMOKE OK: HTML, bundle JS, API, sesión, padrón, catálogo y búsqueda estudiantil. Base temporal.
