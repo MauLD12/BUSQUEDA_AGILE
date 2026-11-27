@@ -1,0 +1,4 @@
+{
+  "nodejs-testing.include": ["tests"],
+  "nodejs-testing.exclude": ["**/node_modules/**"]
+}

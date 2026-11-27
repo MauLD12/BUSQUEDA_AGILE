@@ -1,0 +1,26 @@
+Node v22.16.0
+Fecha UTC: 2026-11-27T20:29:34.622Z
+Código de salida: 0
+
+(node:2832) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-01 | ID con ceros iniciales (149.021846ms)
+✔ UT-02 | Rechazar formato incorrecto (144.62668ms)
+✔ UT-03 | Proteger contraseña y usar sal diferente (286.029391ms)
+✔ UT-04 | Autenticar los tres roles con datos persistidos (242.406028ms)
+✔ UT-05 | Rechazar contraseña incorrecta, ID inexistente y cuenta inactiva (188.637312ms)
+✔ UT-06 | Campos vacíos (210.612795ms)
+✔ UT-07 | Permisos por rol, CSRF y cierre de sesión (170.478768ms)
+✔ UT-08 | Bloqueo después de doce fallos (133.757057ms)
+✔ UT-09 | Caducidad y protección del token (175.097953ms)
+✔ UT-10 | Conservación de usuarios y contraseñas al reinicializar (137.233937ms)
+✔ UT-11 | No existen tablas de préstamos ni catálogo (136.5953ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2047.838411
+

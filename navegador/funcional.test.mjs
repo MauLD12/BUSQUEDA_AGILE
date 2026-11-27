@@ -1,0 +1,62 @@
+// Pruebas de extremo a extremo: Chromium/Edge real + React + Express + SQLite.
+// Cada caso inicia un servidor y una base temporal independientes del sistema de trabajo.
+import {test, before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright-core';
+import {mkdtemp, rm, mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
+import {createServer} from 'node:net';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+
+let browser;
+before(async()=>{
+  const options = {headless:process.env.BROWSER_VISIBLE!=='1'};
+  if(process.env.BROWSER_PATH) options.executablePath=process.env.BROWSER_PATH;
+  else if(process.env.BROWSER_CHANNEL || process.platform==='win32') options.channel=process.env.BROWSER_CHANNEL || 'msedge';
+  browser=await chromium.launch(options);
+});
+after(async()=>{await browser?.close()});
+
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const pass='12345678'; // Exclusivamente para cuentas de la base temporal.
+async function login(page, codigo, clave=pass){
+  await page.getByPlaceholder('Ingresa tu ID').fill(codigo);
+  await page.getByPlaceholder('Tu contraseña').fill(clave);
+  await page.getByRole('button',{name:'Ingresar al sistema'}).click();
+}
+async function visible(locator){await locator.waitFor({state:'visible'});assert.ok(await locator.isVisible());}
+async function iniciarServidor(){
+  const dir=await mkdtemp(join(tmpdir(),'upao-browser-'));
+  const reservation=createServer();reservation.listen(0,'127.0.0.1');await once(reservation,'listening');
+  const port=reservation.address().port;await new Promise(r=>reservation.close(r));
+  const base=`http://127.0.0.1:${port}`;
+  const child=spawn(process.execPath,['server/index.js'],{env:{...process.env,PORT:String(port),DB_PATH:join(dir,'pruebas.sqlite')},stdio:['ignore','pipe','pipe']});
+  let log='';child.stdout.on('data',b=>log+=b);child.stderr.on('data',b=>log+=b);
+  const closed=once(child,'close');
+  const stop=async()=>{if(child.exitCode===null && child.signalCode===null)child.kill();await closed;await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:200});};
+  try{
+    for(let i=0;i<100;i++){
+      if(child.exitCode!==null)throw Error('Servidor terminó: '+log);
+      try{if((await fetch(base,{signal:AbortSignal.timeout(1000)})).ok)return {base,stop};}catch{}
+      await pause(200);
+    }
+    throw Error('No arrancó el servidor: '+log);
+  }catch(e){await stop();throw e;}
+}
+function caso(id,titulo,fn){test(`${id} | ${titulo}`,{timeout:90000},async()=>{
+  const srv=await iniciarServidor();const contexts=[];const pages=[];
+  async function nuevaPagina(){const ctx=await browser.newContext({viewport:{width:1440,height:960}});contexts.push(ctx);const page=await ctx.newPage();pages.push(page);page.setDefaultTimeout(10000);await page.goto(srv.base);await visible(page.getByRole('heading',{name:'Ingresa a tu biblioteca'}));return page;}
+  try{const page=await nuevaPagina();await fn(page,nuevaPagina);}
+  catch(e){await mkdir('evidencias/capturas',{recursive:true});for(let i=0;i<pages.length;i++)await pages[i].screenshot({path:resolve('evidencias/capturas',`${id}-fallo-${i+1}.png`),fullPage:true}).catch(()=>{});throw e;}
+  finally{try{for(const ctx of contexts)await ctx.close();}finally{await srv.stop();}}
+});}
+caso('WEB-01','Ingreso y cierre con los tres perfiles',async(p,nueva)=>{
+ for(const [i,[code,rol]] of [['000900001','administrador'],['000900002','bibliotecario'],['000900003','estudiante']].entries()){
+  const page=i===0?p:await nueva();await login(page,code);await visible(page.getByRole('heading',{name:'Panel de '+rol,exact:true}));await page.reload();await visible(page.getByRole('heading',{name:'Panel de '+rol,exact:true}));assert.equal(await page.locator('nav').count(),0);await page.getByRole('button',{name:'Cerrar sesión'}).click();await visible(page.getByRole('heading',{name:'Ingresa a tu biblioteca'}));
+ }
+});
+caso('WEB-02','Rechazar credenciales incorrectas',async(p)=>{await login(p,'000900003','Incorrect1');await visible(p.getByText('ID o contraseña incorrectos.',{exact:true}));assert.equal(await p.locator('nav').count(),0);});
+caso('CP-01-07','Contraseña oculta y alternancia voluntaria',async(p)=>{const input=p.getByPlaceholder('Tu contraseña');await input.fill(pass);assert.equal(await input.getAttribute('type'),'password');await p.getByRole('button',{name:'Mostrar contraseña'}).click();assert.equal(await input.getAttribute('type'),'text');await p.getByRole('button',{name:'Mostrar contraseña'}).click();assert.equal(await input.getAttribute('type'),'password');});
+caso('CP-01-08','Campos obligatorios y formato del ID',async(p)=>{const id=p.getByPlaceholder('Ingresa tu ID'), clave=p.getByPlaceholder('Tu contraseña');assert.equal(await p.locator('form').evaluate(f=>f.checkValidity()),false);await id.fill('00090000A');assert.equal(await id.evaluate(e=>e.checkValidity()),false);await id.fill('000900003');assert.equal(await id.evaluate(e=>e.checkValidity()),true);assert.equal(await p.locator('form').evaluate(f=>f.checkValidity()),false);await clave.fill(pass);assert.equal(await p.locator('form').evaluate(f=>f.checkValidity()),true);});

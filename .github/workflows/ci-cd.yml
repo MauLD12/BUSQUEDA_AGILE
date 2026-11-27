@@ -1,0 +1,71 @@
+name: Biblioteca UPAO - CI y despliegue de prueba
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - name: Instalar desde lockfile
+        run: npm ci
+      - name: Pruebas automáticas y reporte
+        run: npm run test:report
+      - name: Compilar interfaz
+        run: npm run build
+      - name: Instalar herramienta de pruebas web
+        run: npm install --prefix navegador --no-audit --no-fund
+      - name: Preparar Chromium
+        run: node navegador/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Pruebas funcionales en navegador real
+        run: npm run test:e2e
+      - name: Guardar evidencias aun si hay fallos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-pruebas
+          path: evidencias/
+          if-no-files-found: warn
+      - name: Entregar artefacto al siguiente job
+        uses: actions/upload-artifact@v4
+        with:
+          name: biblioteca-release
+          path: |
+            dist/
+            server/
+            scripts/smoke.mjs
+            package.json
+            package-lock.json
+  operacion-prueba:
+    needs: integrar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: biblioteca-release
+          path: release
+      - name: Instalar dependencias de ejecución
+        working-directory: release
+        run: npm ci --omit=dev
+      - name: Arrancar y verificar despliegue aislado
+        working-directory: release
+        run: |
+          set -o pipefail
+          npm run test:smoke | tee despliegue.txt
+      - name: Guardar evidencia de operación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-operacion
+          path: release/despliegue.txt
+          if-no-files-found: warn

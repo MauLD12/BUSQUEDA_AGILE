@@ -1,0 +1,211 @@
+:root {font-family:'DM Sans','Segoe UI',sans-serif;
+color:#203247;
+background:#f5f7fa;
+font-synthesis:none}
+
+*{box-sizing:border-box}
+body{margin:0;
+min-width:320px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.48;
+cursor:not-allowed}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:'Nunito Sans','Segoe UI',sans-serif}
+h1{font-size:30px}
+h2{font-size:19px}
+a{color:inherit}
+small{font-size:12px}
+input,select,textarea{background:#fff;
+border:1px solid #d9e0e8;
+border-radius:10px;
+padding:12px 13px;
+width:100%;
+outline:none;
+color:#23394f;
+transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#3a79bd;
+box-shadow:0 0 0 3px #dceafa}
+textarea{resize:vertical}
+select{cursor:pointer}
+.texto-apagado{color:#7d8a99}
+.boton{display:inline-flex;
+gap:9px;
+align-items:center;
+border:1px solid #1e568c;
+border-radius:10px;
+background:#205b92;
+color:#fff;
+font-weight:700;
+font-size:13px;
+padding:11px 17px;
+white-space:nowrap;
+transition:background .2s,transform .2s}
+.boton:not(:disabled):hover{background:#154779;
+transform:translateY(-1px)}
+.boton.secundario{background:#eef4fb;
+color:#205b92;
+border-color:#d8e5f2}
+.boton.secundario:hover{background:#e3effc}
+.icono-boton{border:1px solid #e0e6ee;
+background:#fff;
+color:#596f82;
+border-radius:10px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:9px}
+.icono-boton:hover{color:#19548e;
+border-color:#b1c8e0}
+.enlace{border:0;
+background:none;
+color:#245f97;
+font-weight:700;
+font-size:13px;
+display:inline-flex;
+gap:5px;
+align-items:center;
+white-space:nowrap;
+padding:5px}
+.enlace:hover{text-decoration:underline}
+.enlace.rojo{color:#bd5b56}
+.cargando-pantalla{height:100vh;
+display:grid;
+place-items:center;
+color:#275981;
+font-size:19px;
+font-weight:700}
+
+
+/* Pantalla de acceso */
+.acceso{min-height:100vh;
+display:grid;
+grid-template-columns:49% 51%;
+background:#fff}
+.acceso-lado{background:linear-gradient(153deg,#0e345c 3%,#164c80 62%,#266b9d);
+padding:43px max(40px,8%);
+color:white;
+display:flex;
+flex-direction:column;
+position:relative;
+overflow:hidden}
+.acceso-lado:before{content:'';
+position:absolute;
+right:-100px;
+top:42%;
+height:420px;
+width:420px;
+border:1px solid #ffffff1c;
+border-radius:50%}
+.acceso-lado:after{content:'';
+position:absolute;
+right:-55px;
+top:50%;
+height:280px;
+width:280px;
+border:1px solid #ffffff1a;
+border-radius:50%}
+.marca-blanca{display:flex;
+align-items:center;
+gap:9px;
+font-weight:700;
+font-size:19px;
+letter-spacing:.6px;
+position:relative;
+z-index:1}
+.marca-blanca b{color:#ffcb8a}
+.acceso-texto{margin-top:clamp(80px,15vh,160px);
+max-width:530px;
+z-index:1}
+.pequena-capsula{display:inline-block;
+border:1px solid #ffffff60;
+background:#ffffff1e;
+padding:8px 13px;
+border-radius:25px;
+font-size:11px;
+letter-spacing:1px;
+font-weight:800}
+.acceso-texto h1{font-size:clamp(32px,3.2vw,48px);
+line-height:1.15;
+margin:25px 0 20px}
+.acceso-texto p{font-size:16px;
+line-height:1.75;
+color:#d2e3f3;
+max-width:450px}
+.dibujo-libros{margin:auto auto 30px 15px;
+display:flex;
+align-items:end;
+gap:10px;
+position:relative;
+z-index:1;
+transform:rotate(-3deg)}
+.libro-lomo{border-radius:7px 7px 2px 2px;
+box-shadow:8px 15px 18px #0928437a;
+writing-mode:vertical-rl;
+padding:20px 11px;
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+text-align:center;
+border-left:5px solid #ffffff50}
+.lomo-uno{height:120px;
+background:#f6bf74;
+color:#584021}
+.lomo-dos{height:165px;
+background:#9dbbce;
+color:#193c58}
+.lomo-tres{height:140px;
+background:#d6a3a0;
+color:#713d47}
+.lomo-cuatro{height:190px;
+background:#d7d1b9;
+color:#3f554f}
+.pie-acceso{position:relative;
+z-index:1;
+margin-bottom:0;
+font-size:12px;
+color:#bdd6ed}
+.acceso-formulario{display:grid;
+place-items:center;
+padding:40px 32px}
+.login-caja{width:100%;
+max-width:430px}
+.login-icono{height:59px;
+width:59px;
+border-radius:15px;
+background:#ebf2fa;
+color:#225b93;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:25px}
+.login-caja>span{font-size:14px}
+.login-caja h2{font-size:32px;
+line-height:1.2;
+margin:7px 0 10px;
+color:#1b3955}
+.login-caja>p{line-height:1.6;
+font-size:14px;
+margin-bottom:30px}
+.login-caja .campo{margin:17px 0}
+.campo{display:flex;
+flex-direction:column;
+gap:8px;
+color:#394d60;
+font-size:13px;
+font-weight:700}
+.campo small{font-weight:400;
+color:#8090a1;
+line-height:1.5}
+.campo-clave{display:flex;
+position:relative}
+.campo-clave input{padding-right:48px}
+.campo-clave button{position:absolute;
+right:8px;
+top:7px;
+height:31px;
+border:0;
+background:transparent;
+color:#7a8e9f}
+
+.panel-login header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 5%;background:white;border-bottom:1px solid #e1e8ef}.marca-panel{display:flex;align-items:center;gap:12px;color:#173650}.panel-bienvenida{max-width:760px;margin:50px auto;padding:32px;background:white;border:1px solid #e1e8ef;border-radius:14px}.rol-panel{display:inline-block;background:#e7f0f8;color:#205786;padding:8px 14px;border-radius:8px;margin-bottom:18px}.aviso{padding:12px;margin:14px 0;border-radius:8px;background:#edf4fa;display:flex;gap:8px;align-items:center}.aviso.error{color:#942b30;background:#fff0f0}.texto-apagado{color:#62768a}.acceso .aviso{margin-top:15px}@media(max-width:790px){.acceso{grid-template-columns:1fr}.acceso-lado{display:none}.acceso-formulario{min-height:100vh}.panel-bienvenida{margin:20px}}
