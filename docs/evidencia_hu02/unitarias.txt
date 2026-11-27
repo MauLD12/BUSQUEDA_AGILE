@@ -1,0 +1,36 @@
+Node v22.16.0
+Fecha UTC: 2026-11-27T21:11:41.805Z
+Código de salida: 0
+
+(node:3689) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ el archivo rechazado no registra alumnos ni lotes (todo o nada) (35.936909ms)
+✔ un código ocupado por administrador o bibliotecario nunca se reusa para alumno (17.455607ms)
+✔ rechaza correo institucional que pertenece a otra cuenta aunque cambie el código (9.569933ms)
+✔ un clic importa todo el lote sin confirmar, nuevos activos en padrón (56.309405ms)
+✔ Padrón nuevo conserva ausentes activos y no reactiva cuentas inactivas (54.530514ms)
+✔ Rechaza padrón con ID sin ceros iniciales y conserva la base (34.231946ms)
+✔ bibliotecario importa y queda identificado; estudiante no puede consultar lotes (29.940557ms)
+✔ solo administrador cambia estado; revoca sesiones; no permite edición manual (2.739116ms)
+(node:3690) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ UT-01 | ID con ceros iniciales (172.14051ms)
+✔ UT-02 | Rechazar formato incorrecto (208.311595ms)
+✔ UT-03 | Proteger contraseña y usar sal diferente (263.076821ms)
+✔ UT-04 | Autenticar los tres roles con datos persistidos (233.854955ms)
+✔ UT-05 | Rechazar contraseña incorrecta, ID inexistente y cuenta inactiva (166.346758ms)
+✔ UT-06 | Campos vacíos (166.740576ms)
+✔ UT-07 | Permisos por rol, CSRF y cierre de sesión (169.735389ms)
+✔ UT-08 | Bloqueo después de doce fallos (136.514328ms)
+✔ UT-09 | Caducidad y protección del token (171.871538ms)
+✔ UT-10 | Conservación de usuarios y contraseñas al reinicializar (135.229169ms)
+✔ UT-11 | No existen tablas de préstamos ni catálogo (146.264369ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2082.670282
+

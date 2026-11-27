@@ -4,3 +4,8 @@ data/*.sqlite*
 dist/
 
 evidencias/
+
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

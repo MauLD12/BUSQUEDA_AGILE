@@ -14,7 +14,7 @@ const one=(sql,...args)=>db.prepare(sql).get(...args);
 let base,sessions;
 const roles={a:'000900001',b:'000900002',e:'000900003',o:'000900004'};
 function ok(x){eq(x.status,200,JSON.stringify(x.data));return x;}
-function reset(){db.exec('DELETE FROM sesiones; DELETE FROM usuarios; DELETE FROM carreras; DELETE FROM sqlite_sequence;');}
+function reset(){db.exec('DELETE FROM estudiantes_cambios; DELETE FROM padron_lotes; DELETE FROM sesiones; DELETE FROM usuarios; DELETE FROM carreras; DELETE FROM sqlite_sequence;');}
 async function http(path,method='GET',body,sess,raw=false){
  const r=await fetch(base+'/api'+path,{method,headers:{'Content-Type':'application/json',...(sess?{Cookie:sess.cookie,'X-CSRF-Token':sess.csrf}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})});
  return {status:r.status,data:raw?Buffer.from(await r.arrayBuffer()):await r.json(),cookie:r.headers.get('set-cookie')};

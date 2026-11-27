@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="el archivo rechazado no registra alumnos ni lotes (todo o nada)" time="0.035937" classname="test"/>
+	<testcase name="un código ocupado por administrador o bibliotecario nunca se reusa para alumno" time="0.017456" classname="test"/>
+	<testcase name="rechaza correo institucional que pertenece a otra cuenta aunque cambie el código" time="0.009570" classname="test"/>
+	<testcase name="un clic importa todo el lote sin confirmar, nuevos activos en padrón" time="0.056309" classname="test"/>
+	<testcase name="Padrón nuevo conserva ausentes activos y no reactiva cuentas inactivas" time="0.054531" classname="test"/>
+	<testcase name="Rechaza padrón con ID sin ceros iniciales y conserva la base" time="0.034232" classname="test"/>
+	<testcase name="bibliotecario importa y queda identificado; estudiante no puede consultar lotes" time="0.029941" classname="test"/>
+	<testcase name="solo administrador cambia estado; revoca sesiones; no permite edición manual" time="0.002739" classname="test"/>
+	<testcase name="UT-01 | ID con ceros iniciales" time="0.172141" classname="test"/>
+	<testcase name="UT-02 | Rechazar formato incorrecto" time="0.208312" classname="test"/>
+	<testcase name="UT-03 | Proteger contraseña y usar sal diferente" time="0.263077" classname="test"/>
+	<testcase name="UT-04 | Autenticar los tres roles con datos persistidos" time="0.233855" classname="test"/>
+	<testcase name="UT-05 | Rechazar contraseña incorrecta, ID inexistente y cuenta inactiva" time="0.166347" classname="test"/>
+	<testcase name="UT-06 | Campos vacíos" time="0.166741" classname="test"/>
+	<testcase name="UT-07 | Permisos por rol, CSRF y cierre de sesión" time="0.169735" classname="test"/>
+	<testcase name="UT-08 | Bloqueo después de doce fallos" time="0.136514" classname="test"/>
+	<testcase name="UT-09 | Caducidad y protección del token" time="0.171872" classname="test"/>
+	<testcase name="UT-10 | Conservación de usuarios y contraseñas al reinicializar" time="0.135229" classname="test"/>
+	<testcase name="UT-11 | No existen tablas de préstamos ni catálogo" time="0.146264" classname="test"/>
+	<!-- tests 19 -->
+	<!-- suites 0 -->
+	<!-- pass 19 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 2082.670282 -->
+</testsuites>

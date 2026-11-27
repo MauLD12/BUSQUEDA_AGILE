@@ -10,7 +10,7 @@ const {db,transaccion}=await import('../server/db.js');
 const {datosIniciales}=await import('../server/seed.js');
 const {crearAuth}=await import('../server/auth.js');
 let auth;
-beforeEach(()=>{db.exec('DELETE FROM sesiones; DELETE FROM usuarios; DELETE FROM carreras; DELETE FROM sqlite_sequence;');transaccion(datosIniciales);auth=crearAuth();});
+beforeEach(()=>{db.exec('DELETE FROM estudiantes_cambios; DELETE FROM padron_lotes; DELETE FROM sesiones; DELETE FROM usuarios; DELETE FROM carreras; DELETE FROM sqlite_sequence;');transaccion(datosIniciales);auth=crearAuth();});
 after(()=>{db.close();rmSync(dir,{recursive:true,force:true});});
 const respuesta=()=>({headers:{},setHeader(k,v){this.headers[k]=v}});
 function ingresar(usuario='000900003',clave='12345678'){

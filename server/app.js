@@ -4,10 +4,12 @@ import { resolve } from 'node:path';
 import { datosIniciales } from './seed.js';
 import { transaccion } from './db.js';
 import { crearAuth } from './auth.js';
+import { registrarPadron } from './padron.js';
 export function crearApp() {
   transaccion(datosIniciales);
   const app=express();
   app.disable('x-powered-by');
+  app.use('/api/padron',express.json({limit:'7mb'}));
   app.use(express.json({limit:'50kb'}));
   app.use((_req,res,next)=>{
     res.set('X-Content-Type-Options','nosniff');
@@ -32,7 +34,8 @@ export function crearApp() {
   for(const rol of ['administrador','bibliotecario','estudiante']) {
     app.get('/api/panel/'+rol,ruta(({u})=>({rol:u.rol}),true,[rol]));
   }
-  // No hay rutas de otros módulos en esta entrega.
+  registrarPadron(app,ruta);
+  // No hay rutas de catálogo, préstamos ni otros módulos futuros.
   app.use('/api',(_req,res)=>res.status(404).json({error:'Operación no disponible.'}));
   // Archivos del frontend compilado. En desarrollo también se puede usar Vite.
   const dist=resolve('dist');

@@ -16,6 +16,8 @@ try{
  assert.ok(root?.ok,'El servicio no arrancó. '+log);const html=await root.text();assert.match(html,/id="root"/);
  const asset=html.match(/<script[^>]+src="([^" ]+)"/i)?.[1];assert.ok(asset,'No se encontró el bundle de React.');const js=await fetch(new URL(asset,base));assert.ok(js.ok);assert.match(js.headers.get('content-type')||'',/javascript/);assert.ok((await js.text()).length>100);
  const login=await fetch(base+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usuario:'000900003',clave:'12345678'})});assert.equal(login.status,200);const session=await login.json();assert.equal(session.usuario.rol,'estudiante');const cookie=login.headers.get('set-cookie').split(';')[0];const me=await fetch(base+'/api/me',{headers:{Cookie:cookie}});assert.equal(me.status,200);assert.equal((await me.json()).usuario.codigo,'000900003');
- console.log('SMOKE OK: HTML, bundle JS, API y sesión de estudiante. Base temporal.');
+ const denegado=await fetch(base+'/api/estudiantes',{headers:{Cookie:cookie}});assert.equal(denegado.status,403);
+ const staff=await fetch(base+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usuario:'000900002',clave:'12345678'})});assert.equal(staff.status,200);const staffCookie=staff.headers.get('set-cookie').split(';')[0];const listado=await fetch(base+'/api/estudiantes',{headers:{Cookie:staffCookie}});assert.equal(listado.status,200);const alumnos=await listado.json();assert.equal(alumnos.length,2);assert.ok(alumnos.every(x=>!('clave' in x)));
+ console.log('SMOKE OK: HTML, bundle JS, API, sesión y acceso autorizado al padrón. Base temporal.');
 }catch(e){console.error(log);throw e}
 finally{if(child.exitCode===null)child.kill();await exit;rmSync(dir,{recursive:true,force:true});}

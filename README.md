@@ -1,6 +1,6 @@
-# Biblioteca UPAO · Entrega 01 — Inicio de sesión
+# Biblioteca UPAO · Entrega 02 — Inicio de sesión y padrón académico
 
-Primer incremento funcional reconstruido a partir del proyecto completo Biblioteca UPAO ID 9 Dígitos. Solo contiene HU-01: ingreso con ID, identificación del rol, sesión y salida. No incluye el código de catálogo, importación, préstamos ni reportes de etapas futuras. Se mantienen React, Express y SQLite para continuar el mismo proyecto.
+Primer incremento funcional reconstruido a partir del proyecto completo Biblioteca UPAO ID 9 Dígitos. Contiene HU-01 y HU-02: login y gestión del padrón. No incluye catálogo, préstamos ni reportes de demanda. Se mantienen React, Express y SQLite para continuar el mismo proyecto.
 
 ## Requisitos
 
@@ -44,9 +44,9 @@ npm.cmd run test:e2e
 npm.cmd run test:smoke
 ```
 
-Los reportes TXT, XML y HTML se crean en `evidencias/`. `unitarias` contiene 11 pruebas aisladas; `pruebas` incluye esas 11 y 6 HTTP; `navegador` contiene 4 pruebas reales de navegador, incluidas las dos CP de interfaz. El total único esperado es 21, no 32. Las pruebas trabajan con bases temporales. En Windows se usa Edge; si no está disponible, instala Chromium con `node navegador/node_modules/playwright-core/cli.js install chromium` y usa `BROWSER_PATH` con la ruta al ejecutable o `BROWSER_CHANNEL=chrome` si Chrome está disponible. En Linux ejecuta `node navegador/node_modules/playwright-core/cli.js install --with-deps chromium` si tienes permisos.
+Los reportes TXT, XML y HTML se crean en `evidencias/`. `unitarias` contiene 19 pruebas aisladas; `pruebas` incluye esas 19 y 12 HTTP; `navegador` contiene 6 pruebas de navegador. El total único esperado es 37. Las pruebas trabajan con bases temporales. En Windows se usa Edge; si no está disponible, instala Chromium con `node navegador/node_modules/playwright-core/cli.js install chromium` y usa `BROWSER_PATH` con la ruta al ejecutable o `BROWSER_CHANNEL=chrome` si Chrome está disponible. En Linux ejecuta `node navegador/node_modules/playwright-core/cli.js install --with-deps chromium` si tienes permisos.
 
-Para validar todo de una vez, con dependencias de ambos proyectos y navegador disponibles: `npm.cmd run release:verify`. Una falla detiene la cadena. La evidencia que se incluye de preparación corresponde solo a las 11 pruebas aisladas. No demuestra aprobación HTTP, navegador, compilación o CI/CD.
+Para validar todo de una vez, con dependencias de ambos proyectos y navegador disponibles: `npm.cmd run release:verify`. Una falla detiene la cadena. La evidencia anterior de HU-01 se conserva. La evidencia de preparación de HU-02 corresponde únicamente a las pruebas aisladas; CI debe verificar todo el incremento.
 
 ## Documentación y DevOps
 
@@ -57,4 +57,4 @@ Para validar todo de una vez, con dependencias de ambos proyectos y navegador di
 - `docs/DEVOPS.md`: instrucciones para conservar historial y continuar con el siguiente incremento.
 - `docs/evidencia_inicial/`: resultados aislados realmente ejecutados durante la preparación.
 
-La tabla `carreras` se conserva únicamente como soporte mínimo de las cuentas iniciales y su relación con los datos académicos futuros. No hay gestión de carreras ni de estudiantes en esta entrega.
+La tabla `carreras` se conserva únicamente como soporte mínimo de las cuentas iniciales y su relación con los datos académicos futuros. No hay gestión de carreras (HU-15). Sí hay padrón de estudiantes. Consulta docs/HU-02.md y ejemplos/padron_demostracion.xlsx. Los nuevos estudiantes no reciben una clave conocida; asignación de clave local en HU-09.
